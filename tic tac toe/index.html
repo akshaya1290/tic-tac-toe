@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Tic Tac Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="dark-mode">
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="glass-btn theme-toggle-btn" aria-label="Toggle Theme">
+        <span id="theme-icon">☀️
+            
+        </span>
+    </button>
+
+    <div class="app-container">
+        <!-- Header & Top Info -->
+        <header>
+            <h1 class="title-gradient">Quiz Tic Tac Toe</h1>
+            <div class="scoreboard glass-panel">
+                <div class="score-card">
+                    <span id="label-p1" class="label">Player 1 (X)</span>
+                    <span id="score-player" class="score-value">0</span>
+                </div>
+                <div class="score-card">
+                    <span id="label-p2" class="label">AI (O)</span>
+                    <span id="score-ai" class="score-value">0</span>
+                </div>
+                <div class="score-card highlight">
+                    <span class="label">Quiz Correct</span>
+                    <span id="score-quiz" class="score-value">0</span>
+                </div>
+            </div>
+            <div id="turn-indicator" class="turn-indicator">Your Turn!</div>
+        </header>
+
+        <!-- Game Board -->
+        <main class="board-container">
+            <div id="board" class="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Start Modal -->
+    <div id="start-modal" class="modal-overlay active">
+        <div class="modal-content glass-panel">
+            <h2>Welcome to<br><span class="title-gradient">Quiz Tic Tac Toe</span></h2>
+            <p id="mode-desc">Answer a trivia question correctly to place your mark. Answer wrong, and you lose your turn!</p>
+            <div class="controls" style="margin-bottom: 15px;">
+                <label for="game-mode">Mode:</label>
+                <select id="game-mode" class="glass-select">
+                    <option value="pvai" selected>Player vs AI</option>
+                    <option value="pvp">Player vs Player</option>
+                </select>
+            </div>
+            <div class="controls" id="difficulty-control">
+                <label for="difficulty">AI Difficulty:</label>
+                <select id="difficulty" class="glass-select">
+                    <option value="easy">Easy (Random)</option>
+                    <option value="medium" selected>Medium (Strategic)</option>
+                </select>
+            </div>
+            <button id="start-btn" class="glass-btn primary">Start Game</button>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal-overlay">
+        <div class="modal-content glass-panel quiz-panel">
+            <div class="timer-container">
+                <svg class="progress-ring" width="60" height="60">
+                    <circle class="progress-ring__circle" stroke="var(--primary-color)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                </svg>
+                <span id="timer-text" class="timer-text">10</span>
+            </div>
+            <h3 id="question-text">Question goes here?</h3>
+            <div id="options-container" class="options-grid">
+                <!-- Options populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <h2 id="game-over-title" class="title-gradient">You Win!</h2>
+            <p id="game-over-message">You defeated the AI!</p>
+            <button id="play-again-btn" class="glass-btn primary">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
